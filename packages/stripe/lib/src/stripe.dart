@@ -412,11 +412,12 @@ class Stripe {
     required String paymentIntentClientSecret,
     required PaymentMethodParams params,
     PaymentMethodOptions? options,
+    String? returnUrl,
   }) async {
     await _awaitForSettings();
     try {
       final setupIntent = await _platform.confirmSetupIntent(
-          paymentIntentClientSecret, params, options);
+          paymentIntentClientSecret, params, options, returnUrl);
       return setupIntent;
     } on StripeException {
       rethrow;

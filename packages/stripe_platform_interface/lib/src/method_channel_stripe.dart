@@ -141,16 +141,18 @@ class MethodChannelStripe extends StripePlatform {
 
   @override
   Future<SetupIntent> confirmSetupIntent(
-    String setupIntentClientSecret,
-    PaymentMethodParams data, [
-    PaymentMethodOptions? options,
-  ]) async {
+      String setupIntentClientSecret,
+      PaymentMethodParams data, [
+        PaymentMethodOptions? options,
+        String? returnUrl,
+      ]) async {
     final result = await _methodChannel
         .invokeMapMethod<String, dynamic>('confirmSetupIntent', {
-          'setupIntentClientSecret': setupIntentClientSecret,
-          'params': data.toJson(),
-          'options': options?.toJson() ?? {},
-        });
+      'setupIntentClientSecret': setupIntentClientSecret,
+      'params': data.toJson(),
+      'options': options?.toJson() ?? {},
+      if (returnUrl != null) 'returnUrl': returnUrl,
+    });
 
     return ResultParser<SetupIntent>(
       parseJson: (json) => SetupIntent.fromJson(json),

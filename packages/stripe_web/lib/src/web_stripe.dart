@@ -252,7 +252,9 @@ class WebStripe extends StripePlatform {
   Future<SetupIntent> confirmSetupIntent(
     String setupIntentClientSecret,
     PaymentMethodParams data,
-    PaymentMethodOptions? options,
+    PaymentMethodOptions? options, [
+    String? returnUrl,
+    ]
   ) async {
     final response = await data
         .maybeWhen<Future<stripe_js.SetupIntentResponse>>(card: (params) {
@@ -261,6 +263,7 @@ class WebStripe extends StripePlatform {
           card: element!,
           billingDetails: params.billingDetails?.toJs(),
         ),
+        returnUrl: returnUrl,
       );
       return js.confirmCardSetup(
         setupIntentClientSecret,

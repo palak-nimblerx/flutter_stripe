@@ -149,6 +149,7 @@ abstract class StripePlatform extends PlatformInterface {
     String setupIntentClientSecret,
     PaymentMethodParams data,
     PaymentMethodOptions? options,
+    String? returnUrl
   );
   Future<PaymentIntent> retrievePaymentIntent(String clientSecret);
   Future<SetupIntent> retrieveSetupIntent(String clientSecret);
